@@ -1,0 +1,39 @@
+[env]
+CARGO_HOME = "{{config_root}}/.cargo-home"
+
+# Dependency sources go to the project-local CARGO_HOME set above.
+[tasks.add]
+description = "cargo add, then download sources"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+cargo add "$@"
+cargo fetch
+'''
+
+[tasks.fetch]
+description = "Download sources for Cargo.lock"
+run = "cargo fetch"
+
+[tasks.install]
+description = "Build release, install to ~/.local/bin and (re)start the user service"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+cargo build --release --locked
+install -Dm755 target/release/agent-tray ~/.local/bin/agent-tray
+install -Dm644 agent-tray.service ~/.config/systemd/user/agent-tray.service
+systemctl --user daemon-reload
+systemctl --user enable agent-tray.service
+systemctl --user restart agent-tray.service
+'''
+
+[tasks.uninstall]
+description = "Stop and remove the user service and binary (keeps config and cache)"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+systemctl --user disable --now agent-tray.service || true
+rm -f ~/.config/systemd/user/agent-tray.service ~/.local/bin/agent-tray
+systemctl --user daemon-reload
+'''

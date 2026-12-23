@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the checks every change must pass. Enable with: git config core.hooksPath .githooks
+set -e
+mise exec -- cargo fmt --check
+mise exec -- cargo clippy --all-targets -- -D warnings
+mise exec -- cargo test

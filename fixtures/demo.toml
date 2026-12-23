@@ -1,0 +1,35 @@
+# Dummy data for `agent-tray --demo`, built in and used when no file is given.
+# resets_in and next_expires_in are seconds from launch; ago is days before today.
+
+[[accounts]]
+provider = "claude"
+label = "Main"
+plan = "Max 20x"
+session = { percent = 72, resets_in = 10560 }
+weekly = { percent = 38, resets_in = 504000 }
+
+[[accounts]]
+provider = "codex"
+label = "Pro"
+session = { percent = 16, resets_in = 13260 }
+weekly = { percent = 21, resets_in = 514800 }
+free_resets = { available = 1, next_expires_in = 439200 }
+
+[[accounts]]
+provider = "agy"
+label = "Ultra"
+error = "auth expired"
+session = { percent = 12, resets_in = 11880 }
+weekly = { percent = 9, resets_in = 385200 }
+
+[[days]]
+ago = 0
+tokens = { "claude-opus-4-7" = 8420000, "gpt-5.5" = 3110000 }
+
+[[days]]
+ago = 1
+tokens = { "claude-opus-4-7" = 14870000, "gpt-5.5" = 1960000 }
+
+[[days]]
+ago = 3
+tokens = { "claude-opus-4-7" = 6230000 }

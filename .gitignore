@@ -1,0 +1,17 @@
+# Local development notes and tools
+/z-ai/
+/CLAUDE.local.md
+/.agents/
+/.claude/
+/.grok/skills/
+/.apm-local/
+/apm.yml
+/apm.lock.yaml
+apm_modules/
+
+# Rust build output and the project-local CARGO_HOME from mise.toml
+/target/
+/.cargo-home/
+
+# nix build output
+/result
